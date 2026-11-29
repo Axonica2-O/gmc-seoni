@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Axonica 2.0 | GMC Seoni</title>
+
+  <!-- PWA App Install & Theme Color -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#050816">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- Custom SVG Favicon (Browser Tab Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050816'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='url(%23g)'%3EA2%3C/text%3E%3C/svg%3E">
+
+  <!-- WhatsApp / Social Link Preview (Open Graph Tags) -->
+  <meta property="og:title" content="AXONICA 2.0 — GMC Seoni Annual Fest">
+  <meta property="og:description" content="Live Batch Leaderboard, Event Schedule, Instant Winners & Online Registration for GMC Seoni's Annual Fest.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://axonica2-o.github.io/gmc-seoni/">
+  <meta property="og:image" content="https://axonica2-o.github.io/gmc-seoni/poster.jpg">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +38,8 @@
     }
     .blob-1 { animation: floatSlow 9s ease-in-out infinite; }
     .blob-2 { animation: floatSlow 12s ease-in-out infinite reverse; }
-    .glass { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .neon-card:hover { box-shadow: 0 0 25px -5px rgba(217,70,239,0.25), 0 0 15px -5px rgba(34,211,238,0.2); }
+    .glass { background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .neon-card:hover { box-shadow: 0 0 25px -5px rgba(217,70,239,0.28), 0 0 15px -5px rgba(34,211,238,0.22); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -41,16 +57,24 @@
     <span id="noticeText">Connecting to Axonica 2.0 live server...</span>
   </div>
 
-  <!-- Sticky Navbar -->
+  <!-- Sticky Navbar with Logo & Install Button -->
   <nav class="sticky top-9 z-30 max-w-6xl mx-auto px-4 pt-3">
-    <div class="glass border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between shadow-2xl">
-      <a href="#" class="font-display font-black text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
-        AXONICA 2.0
+    <div class="glass border border-white/10 rounded-2xl px-4 py-2.5 flex items-center justify-between shadow-2xl">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-fuchsia-600 flex items-center justify-center font-display font-black text-slate-950 text-sm shadow-md">
+          A2
+        </div>
+        <span class="font-display font-black text-base md:text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
+          AXONICA 2.0
+        </span>
       </a>
-      <div class="flex items-center gap-3 md:gap-6 text-xs md:text-sm font-semibold text-slate-300">
-        <a href="#leaderboardSection" class="hover:text-amber-300 transition">Scores</a>
+      <div class="flex items-center gap-3 md:gap-5 text-xs md:text-sm font-semibold text-slate-300">
+        <a href="#leaderboardSection" class="hover:text-amber-300 transition hidden sm:inline">Scores</a>
         <a href="#winnersSection" class="hover:text-yellow-300 transition">Winners</a>
         <a href="#eventsSection" class="hover:text-cyan-300 transition">Events</a>
+        <button id="installAppBtn" class="hidden bg-white/10 hover:bg-white/20 text-cyan-300 px-3 py-1.5 rounded-xl font-bold text-xs transition">
+          📲 Install
+        </button>
         <a href="#registerSection" class="bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:opacity-90 text-white px-3.5 py-1.5 rounded-xl font-bold transition">
           Register
         </a>
@@ -60,8 +84,8 @@
 
   <div class="max-w-6xl mx-auto px-4 pb-16 space-y-14 relative z-10">
 
-    <!-- Hero -->
-    <header class="text-center pt-10 md:pt-14 pb-4 space-y-6">
+    <!-- Hero Section -->
+    <header class="text-center pt-8 md:pt-12 pb-2 space-y-5">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300 text-xs font-bold tracking-widest uppercase">
         <span>✦</span> Government Medical College, Seoni <span>✦</span>
       </div>
@@ -73,19 +97,27 @@
       </p>
 
       <!-- Countdown -->
-      <div id="countdownBox" class="flex justify-center gap-3 md:gap-4 pt-2">
+      <div id="countdownBox" class="flex justify-center gap-3 md:gap-4 pt-1">
         <div class="glass border border-white/10 rounded-2xl px-4 py-3 min-w-[70px]"><div id="cdDays" class="font-display text-2xl md:text-3xl font-black text-cyan-400">00</div><div class="text-[10px] uppercase text-slate-400 font-bold">Days</div></div>
         <div class="glass border border-white/10 rounded-2xl px-4 py-3 min-w-[70px]"><div id="cdHours" class="font-display text-2xl md:text-3xl font-black text-fuchsia-400">00</div><div class="text-[10px] uppercase text-slate-400 font-bold">Hours</div></div>
         <div class="glass border border-white/10 rounded-2xl px-4 py-3 min-w-[70px]"><div id="cdMins" class="font-display text-2xl md:text-3xl font-black text-indigo-400">00</div><div class="text-[10px] uppercase text-slate-400 font-bold">Mins</div></div>
         <div class="glass border border-white/10 rounded-2xl px-4 py-3 min-w-[70px]"><div id="cdSecs" class="font-display text-2xl md:text-3xl font-black text-amber-400">00</div><div class="text-[10px] uppercase text-slate-400 font-bold">Secs</div></div>
       </div>
 
-      <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-3">
+      <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
         <div class="glass border border-white/5 rounded-2xl p-3"><div id="statTotalEvents" class="font-display text-xl md:text-2xl font-black">0</div><div class="text-[11px] text-slate-400">Total Events</div></div>
         <div class="glass border border-white/5 rounded-2xl p-3"><div id="statLiveEvents" class="font-display text-xl md:text-2xl font-black text-red-400">0</div><div class="text-[11px] text-slate-400">Live Now</div></div>
         <div class="glass border border-white/5 rounded-2xl p-3"><div id="statWinnersCount" class="font-display text-xl md:text-2xl font-black text-amber-400">0</div><div class="text-[11px] text-slate-400">Results Out</div></div>
       </div>
     </header>
+
+    <!-- Auto-Sliding Highlights Carousel -->
+    <section id="highlightsSection" class="relative overflow-hidden rounded-3xl border border-white/10 glass shadow-2xl">
+      <div id="carouselSlide" class="p-6 md:p-10 min-h-[170px] md:min-h-[210px] flex flex-col justify-center bg-cover bg-center relative transition-all duration-500">
+        <!-- Populated by JS -->
+      </div>
+      <div id="carouselDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
+    </section>
 
     <!-- Batch Leaderboard -->
     <section id="leaderboardSection" class="glass rounded-3xl p-5 md:p-7 border border-white/10 shadow-2xl scroll-mt-28">
@@ -136,7 +168,7 @@
       <h2 class="text-2xl md:text-3xl font-black bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent mb-1">
         Instant Registration
       </h2>
-      <p class="text-slate-400 text-xs md:text-sm mb-6">Apna event select karein — Team events ke liye team details apne aap khul jayengi.</p>
+      <p class="text-slate-400 text-xs md:text-sm mb-6">Apna event select karein — Registration ke baad aapko Digital Confirmation Slip milegi.</p>
 
       <form id="regForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <select id="eventSelect" required onchange="handleEventSelect()"
@@ -174,18 +206,80 @@
       </form>
     </section>
 
-    <footer class="text-center text-slate-500 text-xs pt-4 border-t border-white/5">
-      <p class="font-semibold text-slate-400">AXONICA 2.0 • Government Medical College, Seoni</p>
+    <!-- Core Organizing Committee & Sponsors Strip -->
+    <section id="coreTeamSection" class="glass rounded-3xl p-6 border border-white/10 space-y-4 hidden">
+      <div class="text-center">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-400">Behind Axonica 2.0</span>
+        <h2 class="text-xl md:text-2xl font-black text-white mt-0.5">Organizing Committee & Partners</h2>
+      </div>
+      <div id="coreTeamGrid" class="flex flex-wrap justify-center gap-3"></div>
+    </section>
+
+    <footer class="text-center text-slate-500 text-xs pt-4 border-t border-white/5 space-y-1">
+      <p class="font-semibold text-slate-300">AXONICA 2.0 • Government Medical College, Seoni</p>
+      <p>Official Intra-College Fest Management Portal</p>
     </footer>
   </div>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl font-bold text-sm shadow-2xl border"></div>
+  <!-- EVENT RULES MODAL -->
+  <div id="rulesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass border border-white/15 rounded-3xl p-6 w-full max-w-md space-y-4 shadow-2xl">
+      <div class="flex justify-between items-start gap-2">
+        <div>
+          <span id="rmMeta" class="text-[11px] font-bold text-fuchsia-400 uppercase tracking-wider"></span>
+          <h3 id="rmTitle" class="font-display text-2xl font-black text-white mt-0.5"></h3>
+        </div>
+        <button onclick="closeRulesModal()" class="text-slate-400 hover:text-white text-2xl leading-none font-bold">×</button>
+      </div>
+      <div class="bg-slate-900/80 rounded-2xl p-4 space-y-2 border border-white/5 text-xs text-slate-300">
+        <p id="rmTimeVenue" class="font-semibold text-cyan-300"></p>
+        <p id="rmCoord" class="text-emerald-400 font-semibold"></p>
+        <div class="pt-2 border-t border-white/10">
+          <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Event Rules & Guidelines</div>
+          <p id="rmRules" class="leading-relaxed whitespace-pre-line text-slate-200"></p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeRulesModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-xl font-bold text-xs">Close</button>
+        <button id="rmRegBtn" class="flex-1 bg-gradient-to-r from-fuchsia-600 to-indigo-600 py-2.5 rounded-xl font-bold text-xs">Register Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL REGISTRATION CONFIRMATION SLIP MODAL -->
+  <div id="slipModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-500/60 rounded-3xl p-6 w-full max-w-sm space-y-4 shadow-2xl relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center text-2xl mx-auto">✓</div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Registration Confirmed</div>
+        <h3 class="font-display text-2xl font-black text-white">AXONICA 2.0</h3>
+        <p class="text-[11px] text-slate-400">GMC Seoni • Digital Entry Slip</p>
+      </div>
+
+      <div class="bg-slate-900/90 border border-dashed border-slate-700 rounded-2xl p-4 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-slate-400">Reg ID:</span><span id="slipId" class="font-mono font-bold text-cyan-400"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Event:</span><span id="slipEvent" class="font-bold text-fuchsia-300 text-right"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Participant:</span><span id="slipName" class="font-bold text-white text-right"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Batch:</span><span id="slipBatch" class="font-semibold text-amber-300"></span></div>
+        <div id="slipTeamRow" class="hidden flex justify-between"><span class="text-slate-400">Team:</span><span id="slipTeam" class="font-bold text-indigo-300 text-right"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Time:</span><span id="slipTime" class="text-slate-400"></span></div>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-400">📸 Is card ka screenshot save kar lein.</p>
+      <div class="flex gap-2">
+        <button onclick="shareSlipWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 py-2.5 rounded-xl font-bold text-xs">Share on WhatsApp</button>
+        <button onclick="closeSlipModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 py-2.5 rounded-xl font-bold text-xs">Done</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const FEST_START_DATE = "2026-12-15T09:00:00"; // Apni fest date yahan set karo
+    const SITE_URL = "https://axonica2-o.github.io/gmc-seoni/";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC09s9QcVdk1NDBly9t-DXN4NZN3F7ua_8",
@@ -202,12 +296,35 @@
     const dataRef = ref(db, 'axonica2Data');
     const regRef = ref(db, 'axonica2Registrations');
 
-    let festData = { notice: '', committees: ['Sports', 'Cultural', 'Literary'], leaderboard: [], events: [] };
+    const defaultHighlights = [
+      { tag: 'OPENING CEREMONY', title: 'Grand Inauguration — Axonica 2.0', subtitle: 'GMC Seoni ka sabse bada annual fest! Sabhi batches tayyar rahein.', image: '' },
+      { tag: 'SPORTS ARENA', title: 'Batch vs Batch Championship', subtitle: 'Cricket, Volleyball, Basketball aur Football me kaun banega Champion?', image: '' },
+      { tag: 'CULTURAL NIGHT', title: 'Music, Dance & Star Performances', subtitle: 'Auditorium me dhamakedar performances — abhi register karein!', image: '' }
+    ];
+
+    let festData = { notice: '', committees: ['Sports', 'Cultural', 'Literary'], leaderboard: [], events: [], highlights: defaultHighlights, coreTeam: [] };
     let selectedCommittee = 'All';
     let selectedDay = 'All';
+    let currentSlideIdx = 0;
+    let lastSlipData = null;
     const days = ['All', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8'];
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installAppBtn').classList.remove('hidden');
+    });
+    document.getElementById('installAppBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
+    });
 
     function formatTime12(t) {
       if (!t || !t.includes(':')) return t || '';
@@ -223,6 +340,7 @@
       return e.time || 'TBA';
     }
 
+    // Countdown
     function updateCountdown() {
       const diff = new Date(FEST_START_DATE).getTime() - Date.now();
       if (diff <= 0) {
@@ -238,16 +356,41 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    function showToast(text, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = text;
-      t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl font-bold text-sm shadow-2xl border ${
-        isError ? 'bg-red-950/90 border-red-500 text-red-200' : 'bg-emerald-950/90 border-emerald-400 text-emerald-200'
-      }`;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3500);
-    }
+    // Carousel Renderer
+    function renderCarousel() {
+      const slides = (festData.highlights && festData.highlights.length) ? festData.highlights : defaultHighlights;
+      if (currentSlideIdx >= slides.length) currentSlideIdx = 0;
+      const s = slides[currentSlideIdx];
+      const slideEl = document.getElementById('carouselSlide');
 
+      if (s.image) {
+        slideEl.style.backgroundImage = `linear-gradient(to right, rgba(5,8,22,0.92), rgba(5,8,22,0.55)), url('${s.image}')`;
+      } else {
+        slideEl.style.backgroundImage = 'linear-gradient(135deg, rgba(88,28,135,0.45), rgba(15,23,42,0.9), rgba(8,145,178,0.35))';
+      }
+
+      slideEl.innerHTML = `
+        <div class="max-w-2xl space-y-2 relative z-10">
+          <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-300">
+            ✨ ${esc(s.tag || 'HIGHLIGHT')}
+          </span>
+          <h3 class="font-display text-2xl md:text-4xl font-black text-white leading-tight">${esc(s.title)}</h3>
+          <p class="text-xs md:text-sm text-slate-300">${esc(s.subtitle)}</p>
+        </div>
+      `;
+
+      document.getElementById('carouselDots').innerHTML = slides.map((_, idx) => `
+        <button onclick="setSlide(${idx})" class="h-1.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-6 bg-cyan-400' : 'w-2 bg-white/30'}"></button>
+      `).join('');
+    }
+    window.setSlide = (i) => { currentSlideIdx = i; renderCarousel(); };
+    setInterval(() => {
+      const slides = (festData.highlights && festData.highlights.length) ? festData.highlights : defaultHighlights;
+      currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+      renderCarousel();
+    }, 4500);
+
+    // Real-time Firebase Listener
     onValue(dataRef, (snapshot) => {
       const val = snapshot.val();
       if (!val) return;
@@ -255,18 +398,22 @@
         notice: val.notice ?? '',
         committees: val.committees || ['Sports', 'Cultural', 'Literary'],
         leaderboard: val.leaderboard || [],
-        events: val.events || []
+        events: val.events || [],
+        highlights: (val.highlights && val.highlights.length) ? val.highlights : defaultHighlights,
+        coreTeam: val.coreTeam || []
       };
       document.getElementById('noticeText').textContent = festData.notice;
       document.getElementById('statTotalEvents').textContent = festData.events.length;
       document.getElementById('statLiveEvents').textContent = festData.events.filter(e => e.status === 'Live').length;
       document.getElementById('statWinnersCount').textContent = festData.events.filter(e => e.winners && e.winners.length > 0).length;
 
+      renderCarousel();
       renderLeaderboard();
       renderWinnersWall();
       renderFilters();
       window.renderEvents();
       populateEventDropdown();
+      renderCoreTeam();
     });
 
     function renderLeaderboard() {
@@ -296,27 +443,31 @@
     function renderWinnersWall() {
       const withWinners = festData.events.filter(e => e.winners && e.winners.length > 0);
       const sec = document.getElementById('winnersSection');
-      if (!withWinners.length) {
-        sec.classList.add('hidden');
-        return;
-      }
+      if (!withWinners.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
       document.getElementById('winnersWall').innerHTML = withWinners.map(e => `
-        <div class="glass p-5 rounded-2xl border border-amber-400/30 shadow-lg shadow-amber-500/5 space-y-3">
-          <div>
-            <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">${esc(e.committee)} • ${esc(e.day)}</span>
-            <h3 class="font-display text-xl font-extrabold text-white">${esc(e.name)}</h3>
-          </div>
-          <div class="space-y-2">
-            ${e.winners.map(w => `
-              <div class="flex items-center justify-between bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-white/5">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-amber-400/20 text-amber-300 border border-amber-400/30">${esc(w.rank)}</span>
-                  <span class="font-bold text-sm text-white">${esc(w.name)}</span>
-                </div>
-                ${w.batch ? `<span class="text-[11px] text-slate-400 font-semibold">${esc(w.batch)}</span>` : ''}
+        <div class="glass p-5 rounded-2xl border border-amber-400/30 shadow-lg space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">${esc(e.committee)} • ${esc(e.day)}</span>
+                <h3 class="font-display text-xl font-extrabold text-white">${esc(e.name)}</h3>
               </div>
-            `).join('')}
+              <button onclick="shareWinner(${e.id})" title="Share Result on WhatsApp" class="bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+                Share ↗
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${e.winners.map(w => `
+                <div class="flex items-center justify-between bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-white/5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-amber-400/20 text-amber-300">${esc(w.rank)}</span>
+                    <span class="font-bold text-sm text-white">${esc(w.name)}</span>
+                  </div>
+                  ${w.batch ? `<span class="text-[11px] text-slate-400 font-semibold">${esc(w.batch)}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
           </div>
         </div>
       `).join('');
@@ -353,14 +504,7 @@
         const cleanPhone = (e.coordinatorPhone || '').replace(/\D/g, '');
         const coordHtml = e.coordinatorName
           ? (cleanPhone ? `<a href="https://wa.me/91${cleanPhone.slice(-10)}" target="_blank" class="text-xs text-emerald-400 font-bold hover:underline">💬 ${esc(e.coordinatorName)}</a>` : `<span class="text-xs text-slate-400">Coord: ${esc(e.coordinatorName)}</span>`)
-          : `<span class="text-xs text-slate-500">Coordinator: TBA</span>`;
-
-        const winnersHtml = (e.winners && e.winners.length > 0)
-          ? `<div class="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 space-y-1">
-               <div class="text-[10px] font-black uppercase text-amber-400 tracking-wider">🏆 Winners</div>
-               ${e.winners.map(w => `<div class="text-xs text-amber-100"><b>${esc(w.rank)}:</b> ${esc(w.name)} ${w.batch ? '(' + esc(w.batch) + ')' : ''}</div>`).join('')}
-             </div>`
-          : '';
+          : `<span class="text-xs text-slate-500">Coord: TBA</span>`;
 
         return `
           <div class="glass neon-card p-5 rounded-2xl border border-white/10 hover:border-fuchsia-500/50 transition flex flex-col justify-between gap-4">
@@ -375,20 +519,80 @@
                 <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-semibold">${esc(e.entryType)}</span>
                 <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 font-semibold">${esc(e.regType)}</span>
               </div>
-              ${e.rules ? `<p class="text-xs text-slate-400 pt-1 border-t border-white/5">${esc(e.rules)}</p>` : ''}
-              ${winnersHtml}
             </div>
-            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-              ${coordHtml}
-              ${e.status !== 'Completed'
-                ? `<button onclick="quickRegister('${esc(e.name)}')" class="bg-white/10 hover:bg-fuchsia-600 text-xs font-bold px-3.5 py-1.5 rounded-xl transition">Register →</button>`
-                : `<span class="text-[11px] text-emerald-400 font-bold">Finished</span>`}
+
+            <div class="pt-3 border-t border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                ${coordHtml}
+                <button onclick="shareEvent(${e.id})" class="text-slate-400 hover:text-emerald-400 font-semibold transition">Share ↗</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openRulesModal(${e.id})" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2 rounded-xl transition">
+                  View Rules
+                </button>
+                ${e.status !== 'Completed'
+                  ? `<button onclick="quickRegister(${e.id})" class="bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:opacity-90 text-white text-xs font-bold py-2 rounded-xl transition">Register →</button>`
+                  : `<div class="text-center py-2 text-xs text-emerald-400 font-bold bg-emerald-500/10 rounded-xl">Finished</div>`}
+              </div>
             </div>
           </div>
         `;
       }).join('') || '<div class="md:col-span-3 text-center py-12 glass rounded-2xl text-slate-400">Is filter me koi event nahi mila.</div>';
     };
 
+    function renderCoreTeam() {
+      const sec = document.getElementById('coreTeamSection');
+      if (!festData.coreTeam || !festData.coreTeam.length) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+      document.getElementById('coreTeamGrid').innerHTML = festData.coreTeam.map(m => `
+        <div class="bg-slate-900/90 border border-white/10 px-4 py-2.5 rounded-2xl text-center min-w-[140px]">
+          <div class="font-bold text-sm text-white">${esc(m.name)}</div>
+          <div class="text-[11px] text-cyan-400 font-semibold">${esc(m.role)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Rules Modal
+    window.openRulesModal = (id) => {
+      const e = festData.events.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('rmMeta').textContent = `${e.committee} • ${e.day} • ${e.entryType} (${e.regType})`;
+      document.getElementById('rmTitle').textContent = e.name;
+      document.getElementById('rmTimeVenue').textContent = `🕒 ${getEventTimeStr(e)}  |  📍 ${e.venue}`;
+      document.getElementById('rmCoord').textContent = e.coordinatorName ? `Coordinator: ${e.coordinatorName} ${e.coordinatorPhone ? '(' + e.coordinatorPhone + ')' : ''}` : 'Coordinator: TBA';
+      document.getElementById('rmRules').textContent = e.rules || 'Standard college fest rules apply. Sabhi participants 15 minute pehle venue par report karein.';
+      const btn = document.getElementById('rmRegBtn');
+      if (e.status === 'Completed') {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        btn.onclick = () => { window.closeRulesModal(); window.quickRegister(e.id); };
+      }
+      document.getElementById('rulesModal').classList.remove('hidden');
+      document.getElementById('rulesModal').classList.add('flex');
+    };
+    window.closeRulesModal = () => {
+      document.getElementById('rulesModal').classList.add('hidden');
+      document.getElementById('rulesModal').classList.remove('flex');
+    };
+
+    // 1-Tap WhatsApp Share
+    window.shareEvent = (id) => {
+      const e = festData.events.find(x => x.id === id);
+      if (!e) return;
+      const text = `🔥 *AXONICA 2.0 — GMC Seoni*\n\n🎯 *Event:* ${e.name} (${e.committee})\n📅 *Schedule:* ${e.day}, ${getEventTimeStr(e)}\n📍 *Venue:* ${e.venue}\n🏷️ *Type:* ${e.entryType} (${e.regType})\n\nRegister now 👇\n${SITE_URL}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    };
+
+    window.shareWinner = (id) => {
+      const e = festData.events.find(x => x.id === id);
+      if (!e || !e.winners) return;
+      const list = e.winners.map(w => `🏅 *${w.rank}:* ${w.name} ${w.batch ? '(' + w.batch + ')' : ''}`).join('\n');
+      const text = `🏆 *AXONICA 2.0 RESULT — GMC Seoni*\n\n🎉 *${e.name}* (${e.committee})\n${list}\n\nCheck live batch leaderboard 👇\n${SITE_URL}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    };
+
+    // Registration + Digital Slip
     function populateEventDropdown() {
       const sel = document.getElementById('eventSelect');
       const prev = sel.value;
@@ -407,10 +611,24 @@
       document.getElementById('teamName').required = isTeam;
     };
 
-    window.quickRegister = (eventName) => {
-      document.getElementById('eventSelect').value = eventName;
+    window.quickRegister = (id) => {
+      const e = festData.events.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('eventSelect').value = e.name;
       window.handleEventSelect();
       document.getElementById('registerSection').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.closeSlipModal = () => {
+      document.getElementById('slipModal').classList.add('hidden');
+      document.getElementById('slipModal').classList.remove('flex');
+    };
+
+    window.shareSlipWhatsApp = () => {
+      if (!lastSlipData) return;
+      const d = lastSlipData;
+      const text = `✅ *Registered for AXONICA 2.0 (GMC Seoni)*\n\n🎫 *Reg ID:* ${d.regId}\n🎯 *Event:* ${d.eventName}\n👤 *Name:* ${d.name} (${d.batch})${d.teamName ? '\n👥 *Team:* ' + d.teamName : ''}\n\nCheck schedule: ${SITE_URL}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     };
 
     document.getElementById('regForm').addEventListener('submit', async (e) => {
@@ -418,28 +636,45 @@
       const sel = document.getElementById('eventSelect');
       const opt = sel.options[sel.selectedIndex];
       const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
+      btn.disabled = true; btn.textContent = 'Confirming...';
+
+      const regId = 'AX2-' + String(Date.now()).slice(-5);
+      const timeStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const payload = {
+        regId,
+        name: document.getElementById('studentName').value.trim(),
+        batch: document.getElementById('studentBatch').value,
+        phone: document.getElementById('studentPhone').value.trim(),
+        eventName: sel.value,
+        committee: opt?.dataset.comm || 'General',
+        regType: opt?.dataset.regtype || 'Solo',
+        teamName: document.getElementById('teamName').value.trim(),
+        members: document.getElementById('teamMembers').value.trim(),
+        time: timeStr
+      };
+
       try {
-        await push(regRef, {
-          name: document.getElementById('studentName').value.trim(),
-          batch: document.getElementById('studentBatch').value,
-          phone: document.getElementById('studentPhone').value.trim(),
-          eventName: sel.value,
-          committee: opt?.dataset.comm || 'General',
-          regType: opt?.dataset.regtype || 'Solo',
-          teamName: document.getElementById('teamName').value.trim(),
-          members: document.getElementById('teamMembers').value.trim(),
-          time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-        });
-        showToast('🎉 Registration confirm ho gaya!');
+        await push(regRef, payload);
+        lastSlipData = payload;
+        document.getElementById('slipId').textContent = regId;
+        document.getElementById('slipEvent').textContent = payload.eventName;
+        document.getElementById('slipName').textContent = payload.name;
+        document.getElementById('slipBatch').textContent = payload.batch;
+        document.getElementById('slipTime').textContent = timeStr;
+        if (payload.teamName) {
+          document.getElementById('slipTeam').textContent = payload.teamName;
+          document.getElementById('slipTeamRow').classList.remove('hidden');
+        } else {
+          document.getElementById('slipTeamRow').classList.add('hidden');
+        }
+        document.getElementById('slipModal').classList.remove('hidden');
+        document.getElementById('slipModal').classList.add('flex');
         e.target.reset();
         window.handleEventSelect();
       } catch (err) {
-        showToast('Error: Save nahi ho paya.', true);
+        alert('Error: Registration save nahi ho paya. Dobara try karein.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Confirm Registration →';
+        btn.disabled = false; btn.textContent = 'Confirm Registration →';
       }
     });
   </script>
