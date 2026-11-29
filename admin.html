@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Axonica 2.0 | Secure Admin Panel</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#050816">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-white min-h-screen font-sans">
@@ -40,15 +42,16 @@
       </div>
     </header>
 
-    <!-- MAIN ADMIN ONLY: Notice, Committees, Admin Access & Batch Points -->
+    <!-- MAIN ADMIN ONLY SECTIONS -->
     <div id="mainAdminSection" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Notice + Committees -->
         <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
-          <h2 class="text-lg font-bold text-fuchsia-400">1. Live Notice Bar (Main Admin)</h2>
-          <textarea id="noticeInput" rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-fuchsia-500"></textarea>
+          <h2 class="text-lg font-bold text-fuchsia-400">1. Live Notice Bar</h2>
+          <textarea id="noticeInput" rows="2" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:border-fuchsia-500"></textarea>
           <button onclick="updateNotice()" class="w-full bg-fuchsia-600 hover:bg-fuchsia-500 py-2.5 rounded-xl font-bold text-sm">Publish Live Notice</button>
 
-          <div class="pt-4 border-t border-slate-800 space-y-3">
+          <div class="pt-3 border-t border-slate-800 space-y-3">
             <h3 class="text-sm font-bold text-cyan-400">Committees / Disciplines</h3>
             <div class="flex gap-2">
               <input id="newCommittee" placeholder="Nayi Committee (e.g. E-Sports)" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm">
@@ -58,31 +61,51 @@
           </div>
         </section>
 
+        <!-- Batch Leaderboard -->
         <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
-          <h2 class="text-lg font-bold text-amber-400">2. Batch Points Table (Main Admin)</h2>
+          <h2 class="text-lg font-bold text-amber-400">2. Batch Points Table</h2>
           <div id="adminLeaderboard" class="space-y-3"></div>
         </section>
       </div>
 
-      <!-- DYNAMIC COMMITTEE ADMIN ACCESS -->
+      <!-- Committee Admin Access -->
       <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
-        <div>
-          <h2 class="text-lg font-bold text-indigo-400">3. Committee Admin Access (Bina Code Edit Kiye)</h2>
-          <p class="text-xs text-slate-400">Firebase Authentication me user banane ke baad yahan uska email kisi bhi committee ko assign kar dein.</p>
-        </div>
+        <h2 class="text-lg font-bold text-indigo-400">3. Committee Admin Access</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="assignEmail" type="email" placeholder="Committee Email (e.g. esports@axonica.com)"
-            class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
+          <input id="assignEmail" type="email" placeholder="Committee Email (e.g. esports@axonica.com)" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
           <select id="assignComm" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm"></select>
-          <button onclick="assignAdminRole()" class="bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold py-2.5 text-sm">
-            + Assign Committee Admin
-          </button>
+          <button onclick="assignAdminRole()" class="bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold py-2.5 text-sm">+ Assign Admin</button>
         </div>
         <div id="assignedRolesList" class="flex flex-wrap gap-2"></div>
       </section>
+
+      <!-- Highlights Carousel & Core Team Manager -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+          <h2 class="text-lg font-bold text-pink-400">4. Homepage Highlights Slider</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="hlTag" placeholder="Tag (e.g. DJ NIGHT)" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <input id="hlTitle" placeholder="Title *" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <input id="hlSub" placeholder="Short Subtitle" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <input id="hlImg" placeholder="Poster Image URL (Optional)" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+          </div>
+          <button onclick="addHighlight()" class="w-full bg-pink-600 hover:bg-pink-500 py-2 rounded-xl font-bold text-xs">+ Add Highlight Slide</button>
+          <div id="highlightsList" class="space-y-2"></div>
+        </section>
+
+        <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3">
+          <h2 class="text-lg font-bold text-teal-400">5. Core Committee & Sponsors</h2>
+          <div class="flex gap-2">
+            <input id="ctName" placeholder="Name / Sponsor *" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <input id="ctRole" placeholder="Role (e.g. Fest Head)" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <button onclick="addCoreMember()" class="bg-teal-600 hover:bg-teal-500 px-3 py-2 rounded-xl font-bold text-xs">+ Add</button>
+          </div>
+          <div id="coreTeamList" class="flex flex-wrap gap-2"></div>
+        </section>
+      </div>
     </div>
 
-    <!-- EVENTS MANAGER (Main Admin + Committee Admin) -->
+    <!-- EVENTS MANAGER -->
     <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4">
       <div class="flex flex-wrap justify-between items-center gap-2">
         <h2 id="eventFormTitle" class="text-lg font-bold text-emerald-400">Events Manager (Add / Edit)</h2>
@@ -118,7 +141,7 @@
 
         <input id="evCoordName" placeholder="Coordinator Name (Optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 text-sm">
         <input id="evCoordPhone" placeholder="Coordinator WhatsApp (Optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 text-sm">
-        <input id="evRules" placeholder="Short Rules (Optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 text-sm">
+        <input id="evRules" placeholder="Event Rules (Optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 text-sm">
         <button id="saveEventBtn" onclick="saveEvent()" class="bg-emerald-600 hover:bg-emerald-500 rounded-lg font-bold py-2.5 text-sm">+ Add Event</button>
       </div>
 
@@ -140,7 +163,7 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
-              <th class="py-2 px-3">Name</th><th class="py-2 px-3">Batch</th><th class="py-2 px-3">Event</th>
+              <th class="py-2 px-3">ID / Name</th><th class="py-2 px-3">Batch</th><th class="py-2 px-3">Event</th>
               <th class="py-2 px-3">Team</th><th class="py-2 px-3">Phone</th><th class="py-2 px-3">Action</th>
             </tr>
           </thead>
@@ -150,7 +173,7 @@
     </section>
   </div>
 
-  <!-- FLEXIBLE WINNERS MODAL -->
+  <!-- WINNERS MODAL -->
   <div id="winnerModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 w-full max-w-lg space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center">
@@ -176,7 +199,6 @@
     import { getDatabase, ref, onValue, set, get, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // SIRF MAIN ADMIN EMAIL YAHAN FIXED HAI (Baaki sab tablet se dynamically assign honge)
     const MAIN_ADMIN_EMAIL = "main@axonica.com";
 
     const firebaseConfig = {
@@ -202,19 +224,17 @@
     ];
 
     let currentRole = null;
-    let adminData = { notice: '', committees: ['Sports', 'Cultural', 'Literary'], leaderboard: [], events: [], adminRoles: defaultRoles };
+    let adminData = { notice: '', committees: ['Sports', 'Cultural', 'Literary'], leaderboard: [], events: [], adminRoles: defaultRoles, highlights: [], coreTeam: [] };
     let registrations = [];
     let editingEventId = null;
     let activeWinnerEventId = null;
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    // Auth Listener (Reads dynamic roles from Firebase)
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         const email = user.email.toLowerCase();
         let role = null;
-
         if (email === MAIN_ADMIN_EMAIL) {
           role = 'MAIN';
         } else {
@@ -223,13 +243,11 @@
           const match = (rolesList || []).find(r => r.email.toLowerCase() === email);
           if (match) role = match.committee;
         }
-
         if (!role) {
-          document.getElementById('loginErr').textContent = 'Is email ko koi committee assign nahi hai. Main Admin se contact karein.';
+          document.getElementById('loginErr').textContent = 'Is email ko koi committee assign nahi hai.';
           await signOut(auth);
           return;
         }
-
         currentRole = role;
         document.getElementById('loginBox').classList.add('hidden');
         document.getElementById('dashboard').classList.remove('hidden');
@@ -263,7 +281,6 @@
     function startListeners() {
       if (listenersStarted) { renderDashboard(); return; }
       listenersStarted = true;
-
       onValue(dataRef, (snap) => {
         const val = snap.val();
         if (!val) return;
@@ -272,11 +289,12 @@
           committees: val.committees || ['Sports', 'Cultural', 'Literary'],
           leaderboard: val.leaderboard || [],
           events: val.events || [],
-          adminRoles: val.adminRoles || defaultRoles
+          adminRoles: val.adminRoles || defaultRoles,
+          highlights: val.highlights || [],
+          coreTeam: val.coreTeam || []
         };
         renderDashboard();
       });
-
       onValue(regRef, (snap) => {
         const val = snap.val();
         registrations = val ? Object.entries(val).map(([key, v]) => ({ _key: key, ...v })).reverse() : [];
@@ -301,7 +319,7 @@
           <span class="bg-indigo-950/60 border border-indigo-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2">
             <span class="text-indigo-300 font-bold">${esc(r.committee)}:</span> ${esc(r.email)}
             <button onclick="removeAdminRole(${i})" class="text-red-400 font-bold ml-1">×</button>
-          </span>`).join('') || '<span class="text-xs text-slate-500">Koi committee admin assign nahi hai.</span>';
+          </span>`).join('');
 
         document.getElementById('adminLeaderboard').innerHTML = adminData.leaderboard.map(t => `
           <div class="flex items-center justify-between bg-slate-800 p-3 rounded-xl">
@@ -312,6 +330,18 @@
               <button onclick="changePoints(${t.id}, 10)" class="bg-indigo-600 px-3 py-2 rounded-lg font-bold text-sm">+10</button>
             </div>
           </div>`).join('');
+
+        document.getElementById('highlightsList').innerHTML = (adminData.highlights || []).map((h, i) => `
+          <div class="flex justify-between items-center bg-slate-800 px-3 py-2 rounded-xl text-xs">
+            <div><span class="text-pink-400 font-bold">${esc(h.tag)}</span> — ${esc(h.title)}</div>
+            <button onclick="deleteHighlight(${i})" class="text-red-400 font-bold px-2">×</button>
+          </div>`).join('') || '<p class="text-xs text-slate-500">Default slides chal rahi hain. Custom add karne ke liye upar bharein.</p>';
+
+        document.getElementById('coreTeamList').innerHTML = (adminData.coreTeam || []).map((m, i) => `
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-xs flex items-center gap-2">
+            <b>${esc(m.name)}</b> <span class="text-teal-400">(${esc(m.role)})</span>
+            <button onclick="deleteCoreMember(${i})" class="text-red-400 font-bold">×</button>
+          </span>`).join('');
       }
 
       const commSel = document.getElementById('evComm');
@@ -324,7 +354,6 @@
       }
 
       const visibleEvents = isMain ? adminData.events : adminData.events.filter(e => e.committee === currentRole);
-
       document.getElementById('adminEvents').innerHTML = visibleEvents.map(e => `
         <div class="bg-slate-800 p-4 rounded-xl space-y-3 border border-slate-700">
           <div class="flex justify-between items-start gap-2">
@@ -350,25 +379,51 @@
       `).join('') || '<div class="md:col-span-2 text-center py-6 text-slate-500 text-sm">Abhi koi event nahi hai.</div>';
     }
 
-// --- DYNAMIC ADMIN ROLE ASSIGNMENT ---
+    // Highlights & Core Team Controls
+    window.addHighlight = async () => {
+      const title = document.getElementById('hlTitle').value.trim();
+      if (!title) return alert('Highlight Title zaroori hai.');
+      adminData.highlights = adminData.highlights || [];
+      adminData.highlights.push({
+        tag: document.getElementById('hlTag').value.trim() || 'HIGHLIGHT',
+        title,
+        subtitle: document.getElementById('hlSub').value.trim(),
+        image: document.getElementById('hlImg').value.trim()
+      });
+      ['hlTag', 'hlTitle', 'hlSub', 'hlImg'].forEach(id => document.getElementById(id).value = '');
+      await saveData();
+    };
+    window.deleteHighlight = async (idx) => { adminData.highlights.splice(idx, 1); await saveData(); };
+
+    window.addCoreMember = async () => {
+      const name = document.getElementById('ctName').value.trim();
+      const role = document.getElementById('ctRole').value.trim();
+      if (!name || !role) return alert('Name aur Role dono bharein.');
+      adminData.coreTeam = adminData.coreTeam || [];
+      adminData.coreTeam.push({ name, role });
+      document.getElementById('ctName').value = '';
+      document.getElementById('ctRole').value = '';
+      await saveData();
+    };
+    window.deleteCoreMember = async (idx) => { adminData.coreTeam.splice(idx, 1); await saveData(); };
+
+    // Admin Roles
     window.assignAdminRole = async () => {
       const email = document.getElementById('assignEmail').value.trim().toLowerCase();
       const committee = document.getElementById('assignComm').value;
-      if (!email || !committee) return alert('Email aur Committee dono select karein.');
+      if (!email || !committee) return alert('Email aur Committee select karein.');
       adminData.adminRoles = (adminData.adminRoles || []).filter(r => r.email.toLowerCase() !== email);
       adminData.adminRoles.push({ email, committee });
       document.getElementById('assignEmail').value = '';
       await saveData();
-      alert(`${email} ko ${committee} Committee ka Admin bana diya gaya!`);
     };
-
     window.removeAdminRole = async (idx) => {
       if (!confirm('Is admin ka access hatana hai?')) return;
       adminData.adminRoles.splice(idx, 1);
       await saveData();
     };
 
-    // --- ADD / EDIT EVENT WITH TIMING OVERLAP WARNING ---
+    // Add / Edit Event + Overlap Warning
     window.saveEvent = async () => {
       const name = document.getElementById('evName').value.trim();
       const committee = document.getElementById('evComm').value;
@@ -386,9 +441,8 @@
       );
 
       if (clashes.length > 0) {
-        const clashText = clashes.map(c => `• ${c.name} (${c.committee} Committee) — ${c.startTime} se ${c.endTime} @ ${c.venue}`).join('\n');
-        const proceed = confirm(`⚠️ TIMING OVERLAP WARNING!\n\n${day} ko is time par pehle se yeh event scheduled hai:\n${clashText}\n\nKya aapne doosri committee se coordinate kar liya hai?\nPhir bhi add karne ke liye OK dabayein.`);
-        if (!proceed) return;
+        const clashText = clashes.map(c => `• ${c.name} (${c.committee}) — ${c.startTime} se ${c.endTime} @ ${c.venue}`).join('\n');
+        if (!confirm(`⚠️ TIMING OVERLAP WARNING!\n\n${day} ko is time par pehle se scheduled hai:\n${clashText}\n\nPhir bhi add karne ke liye OK dabayein.`)) return;
       }
 
       const payload = {
@@ -437,14 +491,13 @@
     };
 
     window.cancelEdit = () => {
-      editingEventId = null;
-      clearEventForm();
+      editingEventId = null; clearEventForm();
       document.getElementById('eventFormTitle').textContent = 'Events Manager (Add / Edit)';
       document.getElementById('saveEventBtn').textContent = '+ Add Event';
       document.getElementById('cancelEditBtn').classList.add('hidden');
     };
 
-    // --- FLEXIBLE WINNERS MODAL ---
+    // Winners Modal
     window.openWinnerModal = (id) => {
       const e = adminData.events.find(x => x.id === id);
       if (!e) return;
@@ -492,21 +545,10 @@
       alert('Winners Student Website par live update ho gaye!');
     };
 
-    // --- OTHER CONTROLS ---
-    window.setStatus = async (id, status) => {
-      const ev = adminData.events.find(e => e.id === id);
-      if (ev) { ev.status = status; await saveData(); }
-    };
-    window.deleteEvent = async (id) => {
-      if (!confirm('Event delete karna hai?')) return;
-      adminData.events = adminData.events.filter(e => e.id !== id);
-      await saveData();
-    };
-    window.updateNotice = async () => {
-      adminData.notice = document.getElementById('noticeInput').value;
-      await saveData();
-      alert('Notice update ho gaya!');
-    };
+    // Other Controls
+    window.setStatus = async (id, status) => { const ev = adminData.events.find(e => e.id === id); if (ev) { ev.status = status; await saveData(); } };
+    window.deleteEvent = async (id) => { if (!confirm('Event delete karna hai?')) return; adminData.events = adminData.events.filter(e => e.id !== id); await saveData(); };
+    window.updateNotice = async () => { adminData.notice = document.getElementById('noticeInput').value; await saveData(); alert('Notice update ho gaya!'); };
     window.addCommittee = async () => {
       const name = document.getElementById('newCommittee').value.trim();
       if (!name || adminData.committees.includes(name)) return;
@@ -514,17 +556,10 @@
       document.getElementById('newCommittee').value = '';
       await saveData();
     };
-    window.deleteCommittee = async (name) => {
-      if (!confirm(`Committee "${name}" delete karein?`)) return;
-      adminData.committees = adminData.committees.filter(c => c !== name);
-      await saveData();
-    };
-    window.changePoints = async (id, delta) => {
-      const team = adminData.leaderboard.find(t => t.id === id);
-      if (team) { team.points = Math.max(0, team.points + delta); await saveData(); }
-    };
+    window.deleteCommittee = async (name) => { if (!confirm(`Committee "${name}" delete karein?`)) return; adminData.committees = adminData.committees.filter(c => c !== name); await saveData(); };
+    window.changePoints = async (id, delta) => { const team = adminData.leaderboard.find(t => t.id === id); if (team) { team.points = Math.max(0, team.points + delta); await saveData(); } };
 
-    // --- REGISTRATIONS ---
+    // Registrations
     function getRoleRegistrations() {
       if (currentRole === 'MAIN') return registrations;
       const myEventNames = adminData.events.filter(e => e.committee === currentRole).map(e => e.name);
@@ -546,7 +581,7 @@
       document.getElementById('regCount').textContent = list.length;
       document.getElementById('regTable').innerHTML = list.map(r => `
         <tr class="hover:bg-slate-800/50">
-          <td class="py-2.5 px-3 font-medium">${esc(r.name)}</td>
+          <td class="py-2.5 px-3"><div class="font-medium">${esc(r.name)}</div><div class="text-[10px] text-cyan-400 font-mono">${esc(r.regId || '')}</div></td>
           <td class="py-2.5 px-3 text-slate-300">${esc(r.batch)}</td>
           <td class="py-2.5 px-3 text-fuchsia-400 font-medium">${esc(r.eventName)}</td>
           <td class="py-2.5 px-3 text-xs text-slate-300">${r.teamName ? '<b>' + esc(r.teamName) + '</b><br>' + esc(r.members) : 'Solo'}</td>
@@ -555,10 +590,7 @@
         </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-center text-slate-500">Koi registration nahi mila.</td></tr>';
     };
 
-    window.deleteReg = async (key) => {
-      if (!confirm('Yeh registration delete karna hai?')) return;
-      await remove(ref(db, `axonica2Registrations/${key}`));
-    };
+    window.deleteReg = async (key) => { if (!confirm('Yeh registration delete karna hai?')) return; await remove(ref(db, `axonica2Registrations/${key}`)); };
 
     window.downloadCSV = () => {
       const filter = document.getElementById('regFilter').value;
@@ -566,8 +598,8 @@
       const list = filter === 'All' ? base : base.filter(r => r.eventName === filter);
       if (!list.length) return alert('Download karne ke liye koi data nahi hai.');
       const csvEsc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-      const headers = ['Name', 'Batch', 'Event', 'Type', 'Team Name', 'Members', 'Phone', 'Time'];
-      const rows = list.map(r => [r.name, r.batch, r.eventName, r.regType, r.teamName, r.members, r.phone, r.time].map(csvEsc).join(','));
+      const headers = ['Reg ID', 'Name', 'Batch', 'Event', 'Type', 'Team Name', 'Members', 'Phone', 'Time'];
+      const rows = list.map(r => [r.regId || '', r.name, r.batch, r.eventName, r.regType, r.teamName, r.members, r.phone, r.time].map(csvEsc).join(','));
       const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
